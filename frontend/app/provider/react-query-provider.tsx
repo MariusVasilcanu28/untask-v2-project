@@ -1,0 +1,24 @@
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
+import React from "react";
+import { Toaster } from "sonner";
+import { AuthProvider } from "./auth-context";
+
+// Create a client
+const queryClient = new QueryClient();
+
+const ReactQueryProvider = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>{children}</AuthProvider>
+      <Toaster position="top-center" richColors />
+    </QueryClientProvider>
+  );
+};
+
+export default ReactQueryProvider;
